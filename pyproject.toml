@@ -1,0 +1,29 @@
+[project]
+name = "redis-mcp-server"
+version = "0.1.0"
+description = "MCP Server for Redis - 让AI安全地查看和操作你的Redis"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Invisible Gold"}]
+keywords = ["mcp", "redis", "cache", "ai", "claude"]
+
+dependencies = [
+    "fastmcp>=2.14.0",
+    "redis>=5.0.0",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "pytest-asyncio>=0.21"]
+
+[project.scripts]
+redis-mcp-server = "redis_mcp_server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/redis_mcp_server"]
